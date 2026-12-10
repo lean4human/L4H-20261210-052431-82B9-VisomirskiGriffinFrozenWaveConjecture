@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix the bias $a=-1/2$ and diffusion coefficient $D=1/100$, as in the six- and eight-species simulations. For every integer $n\\ge 2$, consider the one-dimensional spatial replicator on the $2\\pi$-periodic circle with $2n$ species.",
+      "id": "domain-and-parameters",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    ∃ (u : Fin (2 * n) → ℝ → ℝ → ℝ) (v : Fin (2 * n) → ℝ → ℝ),\n      VisomirskiGriffinFrozenWave.ClassicalSolution n (-(1 : ℝ) / 2) (1 / 100) u ∧\n      VisomirskiGriffinFrozenWave.FrozenWaveLimit n (-(1 : ℝ) / 2) (1 / 100) u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Species are numbered $1,\\ldots,2n$ cyclically. The only nonzero entries in row $i$ of $A$ are $A_{i,i-1}=1+a$ and $A_{i,i+1}=-1$, with cyclic indices.",
+      "id": "biased-cycle",
+      "lean_fragment": "noncomputable def VisomirskiGriffinFrozenWave.biasedMatrix (n : ℕ) (a : ℝ) :\n    Matrix (Fin (2 * n)) (Fin (2 * n)) ℝ :=\n  fun i j =>\n    let step : Fin (2 * n) := ⟨1 % (2 * n), Nat.mod_lt _ (by\n      have := i.isLt\n      omega)⟩\n    if j = i - step then 1 + a else if j = i + step then -1 else 0\n\nnoncomputable def VisomirskiGriffinFrozenWave.reaction\n    (n : ℕ) (a : ℝ) (z : Fin (2 * n) → ℝ) (i : Fin (2 * n)) : ℝ :=\n  let Az := (VisomirskiGriffinFrozenWave.biasedMatrix n a).mulVec z\n  z i * (Az i - dotProduct z Az)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\partial_t u_i=u_i\\big((Au)_i-u^{\\mathsf T}Au\\big)+D\\,\\partial_x^2 u_i.\n$$",
+      "id": "evolution-equation",
+      "lean_fragment": "  equation : ∀ i t x, 0 < t →\n    deriv (fun s => u i s x) t =\n      VisomirskiGriffinFrozenWave.reaction n a (fun j => u j t x) i + D * deriv (deriv (u i t)) x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nu_i(x,0)=\n\\begin{cases}\n(1+\\sin x)/(2n),& i\\text{ odd},\\\\\n(1-\\sin x)/(2n),& i\\text{ even}.\n\\end{cases}\n$$",
+      "id": "alternating-initial-data",
+      "lean_fragment": "noncomputable def VisomirskiGriffinFrozenWave.initialData\n    (n : ℕ) (i : Fin (2 * n)) (x : ℝ) : ℝ :=\n  if i.val % 2 = 0 then (1 + Real.sin x) / (2 * (n : ℝ))\n  else (1 - Real.sin x) / (2 * (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A classical solution is jointly continuous for $t\\ge 0$, periodic in $x$, and has jointly continuous derivatives $\\partial_t u_i$, $\\partial_x u_i$, and $\\partial_x^2u_i$ for $t>0$, where the equation is imposed.",
+      "id": "classical-solution",
+      "lean_fragment": "structure VisomirskiGriffinFrozenWave.ClassicalSolution\n    (n : ℕ) (a D : ℝ) (u : Fin (2 * n) → ℝ → ℝ → ℝ) : Prop where\n  continuous : ∀ i, ContinuousOn (fun z : ℝ × ℝ => u i z.1 z.2) (Ici 0 ×ˢ univ)\n  periodic : ∀ i t, 0 ≤ t → Function.Periodic (u i t) (2 * Real.pi)\n  time_deriv : ∀ i t x, 0 < t →\n    HasDerivAt (fun s => u i s x) (deriv (fun s => u i s x) t) t\n  space_deriv : ∀ i t x, 0 < t → HasDerivAt (u i t) (deriv (u i t) x) x\n  space_deriv2 : ∀ i t x, 0 < t →\n    HasDerivAt (deriv (u i t)) (deriv (deriv (u i t)) x) x\n  continuous_dt : ∀ i,\n    ContinuousOn (fun z : ℝ × ℝ => deriv (fun s => u i s z.2) z.1) (Ioi 0 ×ˢ univ)\n  continuous_dx : ∀ i,\n    ContinuousOn (fun z : ℝ × ℝ => deriv (u i z.1) z.2) (Ioi 0 ×ˢ univ)\n  continuous_dxx : ∀ i,\n    ContinuousOn (fun z : ℝ × ℝ => deriv (deriv (u i z.1)) z.2) (Ioi 0 ×ˢ univ)\n  equation : ∀ i t x, 0 < t →\n    deriv (fun s => u i s x) t =\n      VisomirskiGriffinFrozenWave.reaction n a (fun j => u j t x) i + D * deriv (deriv (u i t)) x\n  initial : ∀ i x, u i 0 x = VisomirskiGriffinFrozenWave.initialData n i x\n  simplex : ∀ t x, 0 ≤ t → VisomirskiGriffinFrozenWave.IsSimplex n (fun i => u i t x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The values of $u(\\cdot,t)$ and $v$ are species proportions pointwise in the unit simplex $\\Delta_{2n-1}$, so the components are nonnegative and sum to one.",
+      "id": "pointwise-simplex",
+      "lean_fragment": "def VisomirskiGriffinFrozenWave.IsSimplex (n : ℕ) (z : Fin (2 * n) → ℝ) : Prop :=\n  (∀ i, 0 ≤ z i) ∧ (∑ i, z i) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture in this setting asserts that for each such $n$ there are a global classical solution $u$ with these data and a twice continuously differentiable $2\\pi$-periodic stationary profile $v$ that varies in space for at least one species.",
+      "id": "shape-of-limit",
+      "lean_fragment": "  regular : ∀ i, ContDiff ℝ 2 (v i)\n  periodic : ∀ i, Function.Periodic (v i) (2 * Real.pi)\n  simplex : ∀ x, VisomirskiGriffinFrozenWave.IsSimplex n (fun i => v i x)\n  stationary : ∀ i x,\n    VisomirskiGriffinFrozenWave.reaction n a (fun j => v j x) i + D * deriv (deriv (v i)) x = 0\n  variesInSpace : ∃ i x y, v i x ≠ v i y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nv_i\\big((Av)_i-v^{\\mathsf T}Av\\big)+D\\,v_i''=0\n$$\nfor each species at every point.",
+      "id": "stationary-equation",
+      "lean_fragment": "  stationary : ∀ i x,\n    VisomirskiGriffinFrozenWave.reaction n a (fun j => v j x) i + D * deriv (deriv (v i)) x = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The convergence is understood componentwise in squared $L^2$ distance.\n$$\n\\lim_{t\\to\\infty}\\int_{-\\pi}^{\\pi}|u_i(x,t)-v_i(x)|^2\\,dx=0\n\\qquad (i=1,\\ldots,2n).\n$$",
+      "id": "componentwise-convergence",
+      "lean_fragment": "  converges : ∀ i,\n    Tendsto (fun t => VisomirskiGriffinFrozenWave.distanceSq (u i t) (v i)) atTop (𝓝 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e69d8fa44e5874d70fbc056cdeb23c87eb77b70f",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the fixed-parameter version as a positive universal statement about classical evolution to a nonconstant stationary profile, with convergence measured componentwise in squared L² distance.",
+      "credit": "Matthew Visomirski and Christopher Griffin proposed Conjecture 2 in arXiv:2601.06314v1. The separately cited TrureTuring declaration gives the fixed-parameter disproof through the 50-species case.",
+      "motivation": "The spatial replicator simulations suggest that odd and even species can maintain spatial niches. The fixed target asks whether the behavior persists for every even cycle size at the two shared simulation parameters.",
+      "statement": "Fix the bias $a=-1/2$ and diffusion coefficient $D=1/100$, as in the six- and eight-species simulations. For every integer $n\\ge 2$, consider the one-dimensional spatial replicator on the $2\\pi$-periodic circle with $2n$ species.\n$$\n\\partial_t u_i=u_i\\big((Au)_i-u^{\\mathsf T}Au\\big)+D\\,\\partial_x^2 u_i.\n$$\nSpecies are numbered $1,\\ldots,2n$ cyclically. The only nonzero entries in row $i$ of $A$ are $A_{i,i-1}=1+a$ and $A_{i,i+1}=-1$, with cyclic indices. Set\n$$\nu_i(x,0)=\n\\begin{cases}\n(1+\\sin x)/(2n),& i\\text{ odd},\\\\\n(1-\\sin x)/(2n),& i\\text{ even}.\n\\end{cases}\n$$\nThe conjecture in this setting asserts that for each such $n$ there are a global classical solution $u$ with these data and a twice continuously differentiable $2\\pi$-periodic stationary profile $v$ that varies in space for at least one species. Stationarity means\n$$\nv_i\\big((Av)_i-v^{\\mathsf T}Av\\big)+D\\,v_i''=0\n$$\nfor each species at every point. The convergence is understood componentwise in squared $L^2$ distance.\n$$\n\\lim_{t\\to\\infty}\\int_{-\\pi}^{\\pi}|u_i(x,t)-v_i(x)|^2\\,dx=0\n\\qquad (i=1,\\ldots,2n).\n$$",
+      "title": "Visomirski–Griffin frozen-wave conjecture at the simulated bias and diffusion"
+    },
+    "zh": {
+      "contribution": "题面把模拟参数情形写为正向全称命题，明确全局经典解、空间非恒定的经典稳态，以及逐分量平方 L² 距离收敛。",
+      "credit": "Matthew Visomirski 和 Christopher Griffin 在 arXiv:2601.06314v1 中提出猜想 2。另列的 TrureTuring 固定声明通过五十物种的情形否证本题。",
+      "motivation": "论文的空间复制子模拟显示，奇、偶编号物种可能维持不同的空间生态位。固定目标检验在六环和八环共用的模拟参数下，这种现象是否适用于每个偶环大小。",
+      "statement": "取六物种与八物种模拟所用的偏置 $a=-1/2$ 和扩散系数 $D=1/100$。对每个整数 $n\\ge 2$，在空间周期为 $2\\pi$ 的圆周上考虑含 $2n$ 个物种的一维空间复制子方程\n$$\n\\partial_t u_i=u_i\\big((Au)_i-u^{\\mathsf T}Au\\big)+D\\,\\partial_x^2 u_i.\n$$\n物种循环编号为 $1,\\ldots,2n$。矩阵 $A$ 的第 $i$ 行仅有两个非零元 $A_{i,i-1}=1+a$ 和 $A_{i,i+1}=-1$，下标按周期取值。初值为\n$$\nu_i(x,0)=\n\\begin{cases}\n(1+\\sin x)/(2n),& i\\text{ 为奇数},\\\\\n(1-\\sin x)/(2n),& i\\text{ 为偶数}.\n\\end{cases}\n$$\n猜想在此设定下断言，对每个这样的 $n$，存在满足上述初值的全局经典解 $u$，以及二阶连续可微的 $2\\pi$ 周期稳态分布 $v$，且 $v$ 的至少一个物种分量随空间变化。稳态要求每个物种在每点均满足\n$$\nv_i\\big((Av)_i-v^{\\mathsf T}Av\\big)+D\\,v_i''=0.\n$$\n收敛按各物种分量的 $L^2$ 距离平方表述\n$$\n\\lim_{t\\to\\infty}\\int_{-\\pi}^{\\pi}|u_i(x,t)-v_i(x)|^2\\,dx=0\n\\qquad (i=1,\\ldots,2n).\n$$",
+      "title": "Visomirski–Griffin 冻结波猜想的模拟参数情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052431-82B9-VisomirskiGriffinFrozenWaveConjecture",
+  "review_scope": {
+    "boundary_cases": "Four species are in scope. Space wraps both cyclic species indices and the periodic coordinate. The sine datum can have zero components, and the PDE and derivative obligations apply at strictly positive time.",
+    "correspondence": {
+      "conclusion": "The Lean proposition asks for a global classical solution and a twice continuously differentiable periodic stationary limit, with spatial variation in at least one species and the prescribed convergence.",
+      "correspondence": "Frozen README excerpts map to the cyclic matrix, reaction, parity data, classical evolution, simplex, stationary profile and convergence fields in the frozen Target.lean.",
+      "definitions": "The cyclic payoff orientation comes from Section 2, the proportions from Section 1, and the common-diffusion equation from Section 3. The frozen manuscript states the classical regularity and convergence conventions.",
+      "hypotheses": "The registered setting fixes a = −1/2 and D = 1/100 from Figures 10–11 and a spatial period of 2π as in Section 4.3. It imposes exactly the two initial branches in equation (23).",
+      "reviewer": "site-review-LyKm6WCNT6-SYQCgmN-jbhm4KxueTE0Intx7mzynnUs",
+      "scope": "This is the explicitly titled fixed simulation-parameter formulation. The paper supplies the original conjecture and examples. The fixed target specifies the period, regularity and squared L² interpretation.",
+      "source_statement": "Conjecture 2 and equation (23), page 19, use alternating sine initial data for equation (6) on a 2n-cycle with n ≥ 2 and periodic boundary conditions."
+    },
+    "dependencies": "The frozen Lean imports Mathlib for the finite cyclic indices, matrix operations, real derivatives, interval integrals and filters. The cited disproof is a separate result applied through the solution bridge.",
+    "domains": "Even cycles have 2n species with natural n ≥ 2. Space is the 2π-periodic real line, time is nonnegative and real, and the pointwise states are in the (2n − 1)-dimensional unit simplex.",
+    "nonvacuity": "The size predicate has instances beginning at n = 2. At every admitted n the alternating sine data sum to one, take nonnegative values and are spatially varying. Evolution and convergence are obligations.",
+    "preparer": "site-publication-e69d8fa44e5874d70fbc056cdeb23c87eb77b70f",
+    "reviewer": "site-review-LyKm6WCNT6-SYQCgmN-jbhm4KxueTE0Intx7mzynnUs",
+    "source_sha256": "75f8277b871cf6564d543d9aca81bd471f8a8930052d2b128e1ab715b96aa6b1",
+    "target_digest": "51a59dda2f681a03c0022b7c57260bc07b7181d9d8565ab0d60ed243ff8733e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthew Visomirski",
+      "Christopher Griffin"
+    ],
+    "locator": "§4.2, Conjecture 2, p. 19, Eq. (23). The model is Eq. (6) in §3, p. 10, with the matrix from §2, pp. 4–5. The fixed parameters are those of §4.2, p. 18, Figs. 10–11. The periodic interval is given in §4.3, p. 19.",
+    "path": "README.md",
+    "prior_credit": "Visomirski and Griffin proposed Conjecture 2 and reported simulations on small even cycles. The cited TrureTuring declaration rules out even a continuous periodic limit distinct from the homogeneous equilibrium at n = 25 with a = −1/2 and D = 1/100. A spatially varying classical stationary limit would satisfy that weaker limit condition.",
+    "revision": "e69d8fa44e5874d70fbc056cdeb23c87eb77b70f",
+    "sha256": "75f8277b871cf6564d543d9aca81bd471f8a8930052d2b128e1ab715b96aa6b1"
+  },
+  "source_digest": "75f8277b871cf6564d543d9aca81bd471f8a8930052d2b128e1ab715b96aa6b1",
+  "sources": {
+    "README.md": {
+      "sha256": "75f8277b871cf6564d543d9aca81bd471f8a8930052d2b128e1ab715b96aa6b1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\nopen Set Filter MeasureTheory\n\nnoncomputable def VisomirskiGriffinFrozenWave.biasedMatrix (n : ℕ) (a : ℝ) :\n    Matrix (Fin (2 * n)) (Fin (2 * n)) ℝ :=\n  fun i j =>\n    let step : Fin (2 * n) := ⟨1 % (2 * n), Nat.mod_lt _ (by\n      have := i.isLt\n      omega)⟩\n    if j = i - step then 1 + a else if j = i + step then -1 else 0\n\nnoncomputable def VisomirskiGriffinFrozenWave.reaction\n    (n : ℕ) (a : ℝ) (z : Fin (2 * n) → ℝ) (i : Fin (2 * n)) : ℝ :=\n  let Az := (VisomirskiGriffinFrozenWave.biasedMatrix n a).mulVec z\n  z i * (Az i - dotProduct z Az)\n\nnoncomputable def VisomirskiGriffinFrozenWave.initialData\n    (n : ℕ) (i : Fin (2 * n)) (x : ℝ) : ℝ :=\n  if i.val % 2 = 0 then (1 + Real.sin x) / (2 * (n : ℝ))\n  else (1 - Real.sin x) / (2 * (n : ℝ))\n\ndef VisomirskiGriffinFrozenWave.IsSimplex (n : ℕ) (z : Fin (2 * n) → ℝ) : Prop :=\n  (∀ i, 0 ≤ z i) ∧ (∑ i, z i) = 1\n\nstructure VisomirskiGriffinFrozenWave.ClassicalSolution\n    (n : ℕ) (a D : ℝ) (u : Fin (2 * n) → ℝ → ℝ → ℝ) : Prop where\n  continuous : ∀ i, ContinuousOn (fun z : ℝ × ℝ => u i z.1 z.2) (Ici 0 ×ˢ univ)\n  periodic : ∀ i t, 0 ≤ t → Function.Periodic (u i t) (2 * Real.pi)\n  time_deriv : ∀ i t x, 0 < t →\n    HasDerivAt (fun s => u i s x) (deriv (fun s => u i s x) t) t\n  space_deriv : ∀ i t x, 0 < t → HasDerivAt (u i t) (deriv (u i t) x) x\n  space_deriv2 : ∀ i t x, 0 < t →\n    HasDerivAt (deriv (u i t)) (deriv (deriv (u i t)) x) x\n  continuous_dt : ∀ i,\n    ContinuousOn (fun z : ℝ × ℝ => deriv (fun s => u i s z.2) z.1) (Ioi 0 ×ˢ univ)\n  continuous_dx : ∀ i,\n    ContinuousOn (fun z : ℝ × ℝ => deriv (u i z.1) z.2) (Ioi 0 ×ˢ univ)\n  continuous_dxx : ∀ i,\n    ContinuousOn (fun z : ℝ × ℝ => deriv (deriv (u i z.1)) z.2) (Ioi 0 ×ˢ univ)\n  equation : ∀ i t x, 0 < t →\n    deriv (fun s => u i s x) t =\n      VisomirskiGriffinFrozenWave.reaction n a (fun j => u j t x) i + D * deriv (deriv (u i t)) x\n  initial : ∀ i x, u i 0 x = VisomirskiGriffinFrozenWave.initialData n i x\n  simplex : ∀ t x, 0 ≤ t → VisomirskiGriffinFrozenWave.IsSimplex n (fun i => u i t x)\n\nnoncomputable def VisomirskiGriffinFrozenWave.distanceSq (f g : ℝ → ℝ) : ℝ :=\n  ∫ x in -Real.pi..Real.pi, (f x - g x) ^ 2\n\nstructure VisomirskiGriffinFrozenWave.FrozenWaveLimit\n    (n : ℕ) (a D : ℝ) (u : Fin (2 * n) → ℝ → ℝ → ℝ)\n    (v : Fin (2 * n) → ℝ → ℝ) : Prop where\n  regular : ∀ i, ContDiff ℝ 2 (v i)\n  periodic : ∀ i, Function.Periodic (v i) (2 * Real.pi)\n  simplex : ∀ x, VisomirskiGriffinFrozenWave.IsSimplex n (fun i => v i x)\n  stationary : ∀ i x,\n    VisomirskiGriffinFrozenWave.reaction n a (fun j => v j x) i + D * deriv (deriv (v i)) x = 0\n  variesInSpace : ∃ i x y, v i x ≠ v i y\n  converges : ∀ i,\n    Tendsto (fun t => VisomirskiGriffinFrozenWave.distanceSq (u i t) (v i)) atTop (𝓝 0)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    ∃ (u : Fin (2 * n) → ℝ → ℝ → ℝ) (v : Fin (2 * n) → ℝ → ℝ),\n      VisomirskiGriffinFrozenWave.ClassicalSolution n (-(1 : ℝ) / 2) (1 / 100) u ∧\n      VisomirskiGriffinFrozenWave.FrozenWaveLimit n (-(1 : ℝ) / 2) (1 / 100) u v\n",
+    "state": "preparing",
+    "target_digest": "51a59dda2f681a03c0022b7c57260bc07b7181d9d8565ab0d60ed243ff8733e5"
+  },
+  "target_id": "proposition"
+}

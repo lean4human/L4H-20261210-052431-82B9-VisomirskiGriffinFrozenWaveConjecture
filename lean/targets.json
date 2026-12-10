@@ -24,6 +24,30 @@
           "value": "此猜想询问在固定扩散强度下，交替分布的初始物种比例能否在任意大小的偶环上维持奇、偶物种的空间生态位。"
         }
       },
+      "review": {
+        "boundary_cases": "Four species are in scope. Space wraps both cyclic species indices and the periodic coordinate. The sine datum can have zero components, and the PDE and derivative obligations apply at strictly positive time.",
+        "correspondence": {
+          "conclusion": "The Lean proposition asks for a global classical solution and a twice continuously differentiable periodic stationary limit, with spatial variation in at least one species and the prescribed convergence.",
+          "correspondence": "Frozen README excerpts map to the cyclic matrix, reaction, parity data, classical evolution, simplex, stationary profile and convergence fields in the frozen Target.lean.",
+          "definitions": "The cyclic payoff orientation comes from Section 2, the proportions from Section 1, and the common-diffusion equation from Section 3. The frozen manuscript states the classical regularity and convergence conventions.",
+          "hypotheses": "The registered setting fixes a = −1/2 and D = 1/100 from Figures 10–11 and a spatial period of 2π as in Section 4.3. It imposes exactly the two initial branches in equation (23).",
+          "reviewer": "site-review-LyKm6WCNT6-SYQCgmN-jbhm4KxueTE0Intx7mzynnUs",
+          "scope": "This is the explicitly titled fixed simulation-parameter formulation. The paper supplies the original conjecture and examples. The fixed target specifies the period, regularity and squared L² interpretation.",
+          "source_statement": "Conjecture 2 and equation (23), page 19, use alternating sine initial data for equation (6) on a 2n-cycle with n ≥ 2 and periodic boundary conditions."
+        },
+        "dependencies": "The frozen Lean imports Mathlib for the finite cyclic indices, matrix operations, real derivatives, interval integrals and filters. The cited disproof is a separate result applied through the solution bridge.",
+        "domains": "Even cycles have 2n species with natural n ≥ 2. Space is the 2π-periodic real line, time is nonnegative and real, and the pointwise states are in the (2n − 1)-dimensional unit simplex.",
+        "evidence": {
+          "audit_sha256": "ab243e1093dfb1b55ce5aa3a1a9ba3d45ca901d13d242fc7844b0b2e290cd4dd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "66d0e1436ec24788eda5da4b63cab48697fb469662dba0d3766a7d72fbeea0b1"
+        },
+        "nonvacuity": "The size predicate has instances beginning at n = 2. At every admitted n the alternating sine data sum to one, take nonnegative values and are spatially varying. Evolution and convergence are obligations.",
+        "preparer": "site-publication-e69d8fa44e5874d70fbc056cdeb23c87eb77b70f",
+        "reviewer": "site-review-LyKm6WCNT6-SYQCgmN-jbhm4KxueTE0Intx7mzynnUs",
+        "source_sha256": "75f8277b871cf6564d543d9aca81bd471f8a8930052d2b128e1ab715b96aa6b1",
+        "target_digest": "51a59dda2f681a03c0022b7c57260bc07b7181d9d8565ab0d60ed243ff8733e5"
+      },
       "source": {
         "authors": [
           "Matthew Visomirski",
@@ -35,7 +59,7 @@
         "revision": "e69d8fa44e5874d70fbc056cdeb23c87eb77b70f",
         "sha256": "75f8277b871cf6564d543d9aca81bd471f8a8930052d2b128e1ab715b96aa6b1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "51a59dda2f681a03c0022b7c57260bc07b7181d9d8565ab0d60ed243ff8733e5"
     }
   }

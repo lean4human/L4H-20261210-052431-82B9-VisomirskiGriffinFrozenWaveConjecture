@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The four-species case n = 2 is included. Smaller n are outside the given domain and the two cyclic neighbors are distinct throughout the domain.",
+      "clause": "domain-and-parameters",
+      "conclusion": "The two witnesses must satisfy the classical evolution record and the frozen-wave limit record simultaneously for the given n.",
+      "definitions": "Fin (2 * n) indexes precisely 2n species. Real coordinates with spatial period 2π represent the one-dimensional circle.",
+      "dependencies": "The two records implement the time-dependent equation and its stationary limit. Their spatial periodicity fields specify the common period.",
+      "hypotheses": "The same real values a = −1/2 and D = 1/100 are used for every size. The matrix and diffusion coefficient are shared by the evolution and the limit.",
+      "nonvacuity": "The size domain includes n = 2 and n = 25. The two existential witnesses are mathematical obligations at each admitted size.",
+      "quantifiers": "The outer binder ranges over every natural n with 2 ≤ n. Both functions are existentially chosen after n and may depend on it.",
+      "scope_and_credit": "Conjecture 2 gives the size range and periodic setting. Page 18 supplies the fixed simulation parameters, and page 19 gives the period interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first row wraps its predecessor to the last column and the last row wraps its successor to the first column.",
+      "clause": "biased-cycle",
+      "conclusion": "The reaction uses the i-th component of the matrix-vector product and subtracts the scalar dot product of the state with that product.",
+      "definitions": "Fin subtraction and addition by step give the cyclic predecessor and successor. The entries are 1 + a and −1 respectively, with zero elsewhere.",
+      "dependencies": "The finite matrix acts by Matrix.mulVec, and dotProduct is over all 2n species, with the same reaction function used in both records.",
+      "hypotheses": "For 2n ≥ 4 the two neighbors are distinct. At a = −1/2 their respective entries are 1/2 and −1.",
+      "nonvacuity": "Both off-diagonal entries are nonzero for the fixed bias. For example, the two neighbors of species 1 at n = 2 are species 4 and 2.",
+      "quantifiers": "Each row is indexed by a species i and the conditional defines A for every column j in the same cyclic species set.",
+      "scope_and_credit": "Section 2, pages 4–5 of Visomirski and Griffin v1, displays the directed-cycle orientation and replaces each positive unit entry by 1 + a.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the separate initial equality and continuity apply. Spatial endpoints are identified through the periodicity field.",
+      "clause": "evolution-equation",
+      "conclusion": "The time derivative equals the biased replicator reaction plus D times the second spatial derivative with the positive diffusion sign.",
+      "definitions": "The time derivative is applied to the time slice at fixed x, and the nested spatial deriv uses the spatial slice at fixed t.",
+      "dependencies": "The equation uses the previously defined reaction function, whose mulVec and dotProduct evaluate the two payoff terms at the current state.",
+      "hypotheses": "The model has a common scalar diffusion coefficient D. The propagating field has the derivatives required elsewhere in ClassicalSolution.",
+      "nonvacuity": "The sine data with n ≥ 2 give a nontrivial spatially dependent starting state. Existence for positive times is part of the conjecture.",
+      "quantifiers": "The equation holds at every species and every real spatial point for each strictly positive real time.",
+      "scope_and_credit": "Equation (6), page 10, gives the spatial replicator with diffusion constant across species. Equations (1) and (7) identify the quadratic payoff.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = π/2 the even labels have zero initial density and at x = −π/2 the odd labels do. The boundary of the simplex is allowed.",
+      "clause": "alternating-initial-data",
+      "conclusion": "The initial condition is exactly (1 + sin x)/(2n) on odd labels and (1 − sin x)/(2n) on even labels.",
+      "definitions": "A zero-based Fin index of even value represents an odd one-based species label. The plus sine branch therefore matches the odd paper labels.",
+      "dependencies": "The denominator casts n to the real numbers before dividing. Real.sin provides the common 2π-periodic profile.",
+      "hypotheses": "The natural number n satisfies n ≥ 2, so the real denominator 2n is positive and the two parity classes each have n members.",
+      "nonvacuity": "The components are nonnegative and their sum is n times each branch added together, which equals one. The datum is periodic and spatially varying.",
+      "quantifiers": "Every species and every spatial point has specified initial value at time zero. Lean initial enforces equality with this definition.",
+      "scope_and_credit": "Conjecture 2, equation (23), page 19, supplies both parity branches. Equations (21) and (22) use the same data for the six- and eight-cycles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No time derivative at t = 0 is demanded by the positive-time fields. Continuity, the initial equality and spatial periodicity cover t = 0.",
+      "clause": "classical-solution",
+      "conclusion": "A classical solution satisfies the pointwise PDE at positive times and is continuous up to its fixed initial datum.",
+      "definitions": "ContinuousOn is applied to the time-space product. HasDerivAt fields require the indicated derivatives to exist and the three continuous fields give joint continuity.",
+      "dependencies": "The record depends on the initialData, reaction and IsSimplex definitions, plus standard real differentiation and continuity.",
+      "hypotheses": "The evolution is global in forward time, with 2π-periodicity for each t ≥ 0 and a prescribed initial trace.",
+      "nonvacuity": "The prescribed smooth sine data provide compatible initial traces and match at the spatial endpoints. Global evolution remains an existential obligation.",
+      "quantifiers": "For each species, joint continuity covers all t ≥ 0 and x ∈ ℝ. The derivative fields quantify over all t > 0 and x ∈ ℝ.",
+      "scope_and_credit": "Equation (6) and Conjecture 2 supply the evolution and initial data. The manuscript makes the global classical regularity convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A component may be zero. The definition includes the entire closed simplex and uses a non-strict inequality.",
+      "clause": "pointwise-simplex",
+      "conclusion": "Both witnesses take values pointwise in the unit simplex of dimension 2n − 1, embedded in a real space with 2n components.",
+      "definitions": "IsSimplex defines nonnegativity of each Fin-indexed real component and a finite sum of all components equal to one.",
+      "dependencies": "The finite index type sets the ambient dimension. The same IsSimplex predicate is used for the time slices and the limit.",
+      "hypotheses": "The species densities are proportions for the evolving state and for the stationary state, as specified in the frozen assumptions.",
+      "nonvacuity": "The specified sine data belong to this simplex, including at extrema of the sine. The constant vector with entries 1/(2n) also belongs to it.",
+      "quantifiers": "ClassicalSolution.simplex covers every t ≥ 0 and real x, and FrozenWaveLimit.simplex covers every real x of the limit.",
+      "scope_and_credit": "Page 2, Section 1, defines species proportions and the unit simplex. The frozen manuscript applies that convention pointwise to the PDE and its limit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Periodicity identifies −π and π. The variation witnesses can be chosen in the real periodic lift and must give different component values.",
+      "clause": "shape-of-limit",
+      "conclusion": "The limit is a genuine spatially varying profile. Pure variation between constant components would leave every component spatially constant.",
+      "definitions": "ContDiff ℝ 2 gives continuous spatial differentiability through order two. variesInSpace compares two values within one fixed component.",
+      "dependencies": "The profile regularity supports the pointwise stationary equation and continuity of the squared-distance integrand.",
+      "hypotheses": "The profile is a 2π-periodic simplex-valued stationary solution with the same a, D and cycle size as in the classical evolution.",
+      "nonvacuity": "The variation predicate permits spatial patterns, such as the alternating sine profile as a shape. Stationarity and convergence still have to hold for the same witness.",
+      "quantifiers": "For the same solution u and each admitted n, there must exist one profile v. All components satisfy regularity and periodicity, and some component differs at two points.",
+      "scope_and_credit": "Conjecture 2 describes a frozen wave maintaining ecological niches. The fixed target uses the explicit condition of at least one spatially varying stationary component.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The periodic lift makes the equality apply at every point, including representatives of the endpoints of the chosen integration interval.",
+      "clause": "stationary-equation",
+      "conclusion": "The pointwise right-hand side of the evolution equation vanishes for v, so the stationary profile is constant in time.",
+      "definitions": "Substituting v for u in the replicator reaction and setting the time derivative to zero yields reaction plus D times the second derivative equal to zero.",
+      "dependencies": "The clause uses the same reaction definition and nested real derivative as ClassicalSolution.equation, now on the time-independent profile.",
+      "hypotheses": "The profile has continuous second derivatives and retains the same diffusion, bias, periodicity and simplex constraints.",
+      "nonvacuity": "The homogeneous equilibrium satisfies the stationary equation. The separate variation obligation excludes it as a frozen-wave witness.",
+      "quantifiers": "The stationary equality holds for every species and every real spatial point of the same v used in the convergence clause.",
+      "scope_and_credit": "Section 4.2, page 19, calls the limiting state stationary. The displayed stationary equation is the corresponding time-independent equation from (6).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The atTop filter eventually restricts to positive times. The interval spans one period and its endpoints have measure zero.",
+      "clause": "componentwise-convergence",
+      "conclusion": "Tendsto to the neighborhood filter of zero expresses precisely the displayed limit of each integrated squared difference.",
+      "definitions": "distanceSq integrates the square of the real difference over [−π,π]. For a real difference, its square equals its squared absolute value.",
+      "dependencies": "The target uses the interval integral in distanceSq and the standard real atTop and neighborhood filters in converges.",
+      "hypotheses": "Spatial continuity and periodicity give a continuous integrand on the compact interval at each t ≥ 0 and for each component of v.",
+      "nonvacuity": "The distance is zero for identical profiles and finite at each nonnegative time. The limit remains a condition on the full evolution.",
+      "quantifiers": "Every species component converges to its corresponding component of the single stationary profile as real time tends to plus infinity.",
+      "scope_and_credit": "Conjecture 2 says the dynamics evolve to a frozen wave. Squared componentwise L² supplies the manuscript’s explicit convergence convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66d0e1436ec24788eda5da4b63cab48697fb469662dba0d3766a7d72fbeea0b1",
+  "repository": "lean4human/L4H-20261210-052431-82B9-VisomirskiGriffinFrozenWaveConjecture",
+  "reviewer_operation": "site-review-LyKm6WCNT6-SYQCgmN-jbhm4KxueTE0Intx7mzynnUs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement and its definitions and assumptions are covered by the nine excerpt-anchored clauses. These clauses check the size quantifier, fixed parameters and period, cyclic payoff orientation, evolution equation, initial data, classical regularity, pointwise simplex, nonconstant stationary limit and componentwise convergence. The model, data, numerical parameter choice and original conjecture are located in the fixed paper. Manuscript conventions give precise meanings to classical evolution and convergence for this fixed setting.",
+  "source_digest": "75f8277b871cf6564d543d9aca81bd471f8a8930052d2b128e1ab715b96aa6b1",
+  "target_id": "proposition"
+}
