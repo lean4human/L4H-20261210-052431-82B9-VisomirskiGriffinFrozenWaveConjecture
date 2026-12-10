@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-052431-82B9-VisomirskiGriffinFrozenWaveConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix the bias $a=-1/2$ and diffusion coefficient $D=1/100$, as in the six- and eight-species simulations. For every integer $n\\ge 2$, consider the one-dimensional spatial replicator on the $2\\pi$-periodic circle with $2n$ species.\n$$\n\\partial_t u_i=u_i\\big((Au)_i-u^{\\mathsf T}Au\\big)+D\\,\\partial_x^2 u_i.\n$$\nSpecies are numbered $1,\\ldots,2n$ cyclically. The only nonzero entries in row $i$ of $A$ are $A_{i,i-1}=1+a$ and $A_{i,i+1}=-1$, with cyclic indices. Set\n$$\nu_i(x,0)=\n\\begin{cases}\n(1+\\sin x)/(2n),& i\\text{ odd},\\\\\n(1-\\sin x)/(2n),& i\\text{ even}.\n\\end{cases}\n$$\nThe conjecture in this setting asserts that for each such $n$ there are a global classical solution $u$ with these data and a twice continuously differentiable $2\\pi$-periodic stationary profile $v$ that varies in space for at least one species. Stationarity means\n$$\nv_i\\big((Av)_i-v^{\\mathsf T}Av\\big)+D\\,v_i''=0\n$$\nfor each species at every point. The convergence is understood componentwise in squared $L^2$ distance.\n$$\n\\lim_{t\\to\\infty}\\int_{-\\pi}^{\\pi}|u_i(x,t)-v_i(x)|^2\\,dx=0\n\\qquad (i=1,\\ldots,2n).\n$$",
+          "title": "Visomirski–Griffin frozen-wave conjecture at the simulated bias and diffusion",
+          "value": "The conjecture asks whether alternating initial concentrations can sustain spatial niches of odd and even species at a fixed diffusion strength, uniformly in the size of the cycle."
+        },
+        "zh": {
+          "statement": "取六物种与八物种模拟所用的偏置 $a=-1/2$ 和扩散系数 $D=1/100$。对每个整数 $n\\ge 2$，在空间周期为 $2\\pi$ 的圆周上考虑含 $2n$ 个物种的一维空间复制子方程\n$$\n\\partial_t u_i=u_i\\big((Au)_i-u^{\\mathsf T}Au\\big)+D\\,\\partial_x^2 u_i.\n$$\n物种循环编号为 $1,\\ldots,2n$。矩阵 $A$ 的第 $i$ 行仅有两个非零元 $A_{i,i-1}=1+a$ 和 $A_{i,i+1}=-1$，下标按周期取值。初值为\n$$\nu_i(x,0)=\n\\begin{cases}\n(1+\\sin x)/(2n),& i\\text{ 为奇数},\\\\\n(1-\\sin x)/(2n),& i\\text{ 为偶数}.\n\\end{cases}\n$$\n猜想在此设定下断言，对每个这样的 $n$，存在满足上述初值的全局经典解 $u$，以及二阶连续可微的 $2\\pi$ 周期稳态分布 $v$，且 $v$ 的至少一个物种分量随空间变化。稳态要求每个物种在每点均满足\n$$\nv_i\\big((Av)_i-v^{\\mathsf T}Av\\big)+D\\,v_i''=0.\n$$\n收敛按各物种分量的 $L^2$ 距离平方表述\n$$\n\\lim_{t\\to\\infty}\\int_{-\\pi}^{\\pi}|u_i(x,t)-v_i(x)|^2\\,dx=0\n\\qquad (i=1,\\ldots,2n).\n$$",
+          "title": "Visomirski–Griffin 冻结波猜想的模拟参数情形",
+          "value": "此猜想询问在固定扩散强度下，交替分布的初始物种比例能否在任意大小的偶环上维持奇、偶物种的空间生态位。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthew Visomirski",
+          "Christopher Griffin"
+        ],
+        "locator": "§4.2, Conjecture 2, p. 19, Eq. (23). The model is Eq. (6) in §3, p. 10, with the matrix from §2, pp. 4–5. The fixed parameters are those of §4.2, p. 18, Figs. 10–11. The periodic interval is given in §4.3, p. 19.",
+        "path": "README.md",
+        "prior_credit": "Visomirski and Griffin proposed Conjecture 2 and reported simulations on small even cycles. The cited TrureTuring declaration rules out even a continuous periodic limit distinct from the homogeneous equilibrium at n = 25 with a = −1/2 and D = 1/100. A spatially varying classical stationary limit would satisfy that weaker limit condition.",
+        "revision": "e69d8fa44e5874d70fbc056cdeb23c87eb77b70f",
+        "sha256": "75f8277b871cf6564d543d9aca81bd471f8a8930052d2b128e1ab715b96aa6b1"
+      },
+      "state": "preparing",
+      "target_digest": "51a59dda2f681a03c0022b7c57260bc07b7181d9d8565ab0d60ed243ff8733e5"
+    }
+  }
 }
